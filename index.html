@@ -1,0 +1,1144 @@
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teknik Riset Operasional - UNPAM</title>
+    <style>
+        body {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            color: #667eea;
+            margin: 0 0 10px 0;
+            font-size: 2.5em; 
+        }
+        
+        header p {
+            color: #4a5568;
+            margin: 0;
+            font-size: 1.1em;
+        }
+        
+        .pertemuan-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            padding-bottom: 50px;
+        }
+
+        @media (max-width: 600px) {
+            .pertemuan-list {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .pertemuan-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .pertemuan-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+        
+        .pertemuan-card h2 {
+            margin: 0 0 10px 0;
+            color: #764ba2;
+            font-size: 1.25em;
+        }
+        
+        .pertemuan-card p {
+            color: #4a5568;
+            font-size: 0.95em;
+            line-height: 1.4;
+            margin: 0;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+            z-index: 1000;
+            overflow-y: auto;
+        }
+        
+        .modal-content {
+            background-color: white;
+            margin: 40px auto;
+            padding: 30px;
+            width: 90%;
+            max-width: 700px;
+            border-radius: 15px;
+            position: relative;
+        }
+        
+        .close-btn {
+            position: absolute;
+            right: 20px;
+            top: 15px;
+            font-size: 28px;
+            font-weight: bold;
+            color: #aaa;
+            cursor: pointer;
+        }
+        
+        .close-btn:hover {
+            color: #333;
+        }
+
+        .content-section h3 {
+            color: #667eea;
+            margin-top: 20px;
+        }
+
+        .content-section ul {
+            padding-left: 20px;
+        }
+
+        .content-section li {
+            margin-bottom: 8px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px 0;
+            color: white;
+            font-size: 0.9em;
+        }
+
+        footer p {
+            margin: 0;
+            opacity: 0.8; 
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 1.8em; }
+            .modal-content { margin: 20px auto; padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>TEKNIK RISET OPERASIONAL</h1>
+        <p>Universitas Pamulang (UNPAM)</p>
+        <p style="font-size: 0.9em; margin-top: 5px; color: #718096;">Media Pembelajaran Materi Perkuliahan</p>
+    </header>
+
+    <main class="pertemuan-list" id="pertemuanList"></main>
+    <footer>
+        <p>© 2024 Teknik Riset Operasional - UNPAM | Materi Pembelajaran</p>
+    </footer>
+</div>
+
+<div id="modal" class="modal">
+    <div class="modal-content">
+        <span class="close-btn" onclick="closeModal()">&times;</span>
+        <div id="modalBody"></div>
+    </div>
+</div>
+
+<script>
+    const materiData = [
+        {
+            pertemuan: 1,
+                judul: "Pengertian & Ruang Lingkup Riset Operasional",
+                ringkasan: "Definisi, sejarah & manfaat yang dibahas dalam modul Riset Operasi UNPAM.",
+                isi: `
+                    <h3>Definisi Riset Operasional</h3>
+                    <p>Riset Operasional (Operations Research) adalah pendekatan ilmiah untuk pengambilan keputusan yang melibatkan operasi dari sistem organisasi. Metode ini menggunakan model matematika dan analisis kuantitatif untuk memecahkan masalah kompleks.</p>
+                    
+                    <h3>Sejarah Singkat</h3>
+                    <p>Riset Operasional berkembang pesat pada Perang Dunia II untuk keperluan militer, kemudian diadopsi ke dunia bisnis dan industri untuk optimasi sumber daya dan pengambilan keputusan strategis.</p>
+                    
+                    <h3>Manfaat Riset Operasional</h3>
+                    <ul>
+                        <li>Membantu pengambilan keputusan yang lebih baik dan terukur</li>
+                        <li>Mengoptimalkan penggunaan sumber daya yang terbatas</li>
+                        <li>Meningkatkan efisiensi operasional perusahaan</li>
+                        <li>Mengurangi biaya operasional</li>
+                        <li>Meningkatkan profit dan produktivitas</li>
+                    </ul>
+                    
+                    <h3>Ruang Lingkup</h3>
+                    <p>Riset Operasional mencakup berbagai bidang seperti program linear, transportasi, penugasan, teori antrian, teori permainan, simulasi, dan analisis keputusan.</p>
+                `
+            },
+            {
+                pertemuan: 2,
+                judul: "Model & Formulasi Matematika Masalah Riset Operasional",
+                ringkasan: "Pengenalan komponen model (fungsi objektif, kendala).",
+                isi: `
+                    <h3>Komponen Model Matematika</h3>
+                    <p>Setiap model riset operasional terdiri dari beberapa komponen utama yang saling berkaitan untuk merepresentasikan masalah dunia nyata ke dalam bentuk matematika.</p>
+                    
+                    <h3>1. Variabel Keputusan</h3>
+                    <p>Variabel yang nilainya akan ditentukan untuk mencapai solusi optimal. Biasanya dilambangkan dengan X₁, X₂, X₃, dst.</p>
+                    
+                    <h3>2. Fungsi Objektif (Tujuan)</h3>
+                    <p>Fungsi matematika yang ingin dimaksimalkan atau diminimalkan. Contoh: maksimumkan keuntungan atau minimumkan biaya.</p>
+                    <p><strong>Contoh:</strong> Maksimumkan Z = 3X₁ + 5X₂</p>
+                    
+                    <h3>3. Fungsi Kendala (Constraints)</h3>
+                    <p>Batasan-batasan yang harus dipenuhi dalam pencarian solusi optimal. Kendala bisa berupa keterbatasan sumber daya, waktu, atau persyaratan lainnya.</p>
+                    <p><strong>Contoh:</strong></p>
+                    <ul>
+                        <li>2X₁ + 3X₂ ≤ 100 (kendala bahan baku)</li>
+                        <li>X₁ + X₂ ≤ 50 (kendala jam kerja)</li>
+                        <li>X₁, X₂ ≥ 0 (kendala non-negatif)</li>
+                    </ul>
+                    
+                    <h3>Tahapan Formulasi Model</h3>
+                    <ol>
+                        <li>Identifikasi masalah dan tujuan</li>
+                        <li>Tentukan variabel keputusan</li>
+                        <li>Rumuskan fungsi objektif</li>
+                        <li>Tentukan kendala-kendala</li>
+                        <li>Verifikasi model</li>
+                    </ol>
+                `
+            },
+            {
+                pertemuan: 3,
+                judul: "Program Linear – Konsep Program Linear",
+                ringkasan: "Variabel, fungsi tujuan, fungsi kendala.",
+                isi: `
+                    <h3>Pengertian Program Linear</h3>
+                    <p>Program Linear (Linear Programming/LP) adalah teknik optimasi yang digunakan untuk mencari solusi terbaik dari suatu masalah dengan fungsi objektif dan kendala yang berbentuk linear.</p>
+                    
+                    <h3>Karakteristik Program Linear</h3>
+                    <ul>
+                        <li>Fungsi objektif dan kendala berbentuk linear</li>
+                        <li>Variabel keputusan bersifat kontinu</li>
+                        <li>Tujuan untuk memaksimalkan atau meminimalkan</li>
+                        <li>Semua parameter diketahui dengan pasti</li>
+                    </ul>
+                    
+                    <h3>Bentuk Umum Program Linear</h3>
+                    <p><strong>Maksimumkan/Minimumkan:</strong><br>
+                    Z = c₁X₁ + c₂X₂ + ... + cₙXₙ</p>
+                    
+                    <p><strong>Dengan Kendala:</strong><br>
+                    a₁₁X₁ + a₁₂X₂ + ... + a₁ₙXₙ ≤/≥/= b₁<br>
+                    a₂₁X₁ + a₂₂X₂ + ... + a₂ₙXₙ ≤/≥/= b₂<br>
+                    ...<br>
+                    X₁, X₂, ..., Xₙ ≥ 0</p>
+                    
+                    <h3>Contoh Kasus Sederhana</h3>
+                    <p>Sebuah pabrik memproduksi dua jenis produk A dan B. Produk A menghasilkan keuntungan Rp 3.000/unit dan produk B Rp 5.000/unit. Dengan kendala bahan baku dan jam kerja, tentukan kombinasi produksi optimal untuk maksimumkan keuntungan.</p>
+                    
+                    <h3>Asumsi Program Linear</h3>
+                    <ul>
+                        <li><strong>Proporsionalitas:</strong> Kontribusi setiap variabel proporsional dengan nilainya</li>
+                        <li><strong>Aditivitas:</strong> Total kontribusi adalah jumlah kontribusi individual</li>
+                        <li><strong>Divisibilitas:</strong> Variabel dapat bernilai pecahan</li>
+                        <li><strong>Kepastian:</strong> Semua parameter diketahui pasti</li>
+                    </ul>
+                `
+            },
+            {
+                pertemuan: 4,
+                judul: "Metode Grafik pada Program Linear",
+                ringkasan: "Penyelesaian LP dengan grafik.",
+                isi: `
+                    <h3>Kapan Metode Grafik Digunakan?</h3>
+                    <p>Metode grafik hanya dapat digunakan untuk masalah program linear dengan 2 variabel keputusan (X₁ dan X₂). Untuk lebih dari 2 variabel, digunakan metode simpleks.</p>
+                    
+                    <h3>Langkah-langkah Metode Grafik</h3>
+                    <ol>
+                        <li><strong>Gambar sumbu koordinat:</strong> Sumbu X₁ (horizontal) dan X₂ (vertikal)</li>
+                        <li><strong>Plot kendala:</strong> Ubah setiap kendala menjadi persamaan garis dan gambar</li>
+                        <li><strong>Tentukan daerah feasible:</strong> Area yang memenuhi semua kendala</li>
+                        <li><strong>Cari titik pojok:</strong> Titik-titik perpotongan garis kendala</li>
+                        <li><strong>Evaluasi fungsi objektif:</strong> Hitung nilai Z di setiap titik pojok</li>
+                        <li><strong>Tentukan solusi optimal:</strong> Pilih titik dengan nilai Z terbaik</li>
+                    </ol>
+                    
+                    <h3>Contoh Soal</h3>
+                    <p><strong>Maksimumkan:</strong> Z = 3X₁ + 5X₂</p>
+                    <p><strong>Kendala:</strong></p>
+                    <ul>
+                        <li>2X₁ + 3X₂ ≤ 12</li>
+                        <li>X₁ + 2X₂ ≤ 8</li>
+                        <li>X₁, X₂ ≥ 0</li>
+                    </ul>
+                    
+                    <h3>Langkah Penyelesaian</h3>
+                    <p>1. Gambar garis 2X₁ + 3X₂ = 12 (titik (6,0) dan (0,4))<br>
+                    2. Gambar garis X₁ + 2X₂ = 8 (titik (8,0) dan (0,4))<br>
+                    3. Arsir daerah feasible<br>
+                    4. Titik pojok: (0,0), (6,0), (4,2), (0,4)<br>
+                    5. Hitung Z di setiap titik pojok<br>
+                    6. Pilih nilai Z maksimum</p>
+                    
+                    <h3>Kasus Khusus</h3>
+                    <ul>
+                        <li><strong>Unbounded:</strong> Daerah feasible tidak terbatas</li>
+                        <li><strong>Infeasible:</strong> Tidak ada daerah feasible</li>
+                        <li><strong>Multiple optimal:</strong> Lebih dari satu solusi optimal</li>
+                    </ul>
+                `
+            },
+            {
+                pertemuan: 5,
+                judul: "Metode Simpleks (Dasar)",
+                ringkasan: "Algoritma Simpleks untuk mencari solusi optimum program linier.",
+                isi: `
+                    <h3>Pengenalan Metode Simpleks</h3>
+                    <p>Metode Simpleks adalah algoritma iteratif yang dikembangkan oleh George Dantzig untuk menyelesaikan masalah program linear dengan banyak variabel (lebih dari 2 variabel).</p>
+                    
+                    <h3>Mengapa Metode Simpleks?</h3>
+                    <ul>
+                        <li>Dapat menyelesaikan masalah dengan banyak variabel</li>
+                        <li>Lebih efisien dibanding mencoba semua kemungkinan</li>
+                        <li>Memberikan solusi optimal dalam langkah terbatas</li>
+                        <li>Metode standar yang digunakan software optimasi</li>
+                    </ul>
+                    
+                    <h3>Bentuk Standar Program Linear</h3>
+                    <p>Sebelum menggunakan Simpleks, model harus diubah ke bentuk standar:</p>
+                    <ul>
+                        <li>Fungsi objektif: maksimisasi</li>
+                        <li>Semua kendala berbentuk persamaan (=)</li>
+                        <li>Semua variabel ≥ 0</li>
+                        <li>Nilai ruas kanan (RHS) ≥ 0</li>
+                    </ul>
+                    
+                    <h3>Variabel Slack dan Surplus</h3>
+                    <p><strong>Variabel Slack (S):</strong> Ditambahkan pada kendala ≤ untuk mengubah menjadi =</p>
+                    <p>Contoh: 2X₁ + 3X₂ ≤ 12 menjadi 2X₁ + 3X₂ + S₁ = 12</p>
+                    
+                    <p><strong>Variabel Surplus (S):</strong> Dikurangi pada kendala ≥ untuk mengubah menjadi =</p>
+                    <p>Contoh: X₁ + X₂ ≥ 5 menjadi X₁ + X₂ - S₂ = 5</p>
+                    
+                    <h3>Langkah-langkah Metode Simpleks</h3>
+                    <ol>
+                        <li>Ubah model ke bentuk standar</li>
+                        <li>Buat tabel simpleks awal (basis awal dari variabel slack)</li>
+                        <li>Uji optimalitas (cek baris Z, apakah semua koefisien ≤ 0)</li>
+                        <li>Jika belum optimal, pilih variabel masuk (kolom dengan nilai Z positif terbesar)</li>
+                        <li>Pilih variabel keluar (baris dengan rasio terkecil positif)</li>
+                        <li>Lakukan operasi baris untuk pivot</li>
+                        <li>Ulangi langkah 3-6 sampai optimal</li>
+                    </ol>
+                    
+                    <h3>Kriteria Optimal</h3>
+                    <p>Solusi optimal tercapai ketika semua koefisien pada baris Z (untuk masalah maksimisasi) bernilai ≤ 0, atau tidak ada lagi variabel non-basis yang dapat meningkatkan nilai fungsi objektif.</p>
+                `
+            },
+            {
+                pertemuan: 6,
+                judul: "Metode Simpleks (Lanjutan)",
+                ringkasan: "Aplikasi & contoh soal lanjutan.",
+                isi: `
+                    <h3>Kasus-kasus Khusus dalam Simpleks</h3>
+                    <p>Pada praktiknya, kita akan menemui berbagai kasus khusus yang memerlukan penanganan berbeda dalam metode simpleks.</p>
+                    
+                    <h3>1. Degenerasi (Degeneracy)</h3>
+                    <p>Terjadi ketika variabel basis bernilai nol. Hal ini dapat menyebabkan:</p>
+                    <ul>
+                        <li>Iterasi tanpa peningkatan nilai objektif</li>
+                        <li>Kemungkinan cycling (perputaran tanpa akhir)</li>
+                        <li>Solusi: gunakan aturan Bland atau perturbasi</li>
+                    </ul>
+                    
+                    <h3>2. Solusi Unbounded</h3>
+                    <p>Terjadi ketika fungsi objektif dapat ditingkatkan tanpa batas. Indikasi:</p>
+                    <ul>
+                        <li>Semua rasio untuk variabel masuk bernilai negatif atau tak terhingga</li>
+                        <li>Berarti model tidak realistis atau ada kendala yang terlewat</li>
+                    </ul>
+                    
+                    <h3>3. Multiple Optimal Solutions</h3>
+                    <p>Terjadi ketika ada lebih dari satu solusi optimal dengan nilai objektif sama:</p>
+                    <ul>
+                        <li>Koefisien variabel non-basis pada baris Z bernilai nol</li>
+                        <li>Semua solusi pada garis/bidang yang menghubungkan titik optimal adalah optimal</li>
+                    </ul>
+                    
+                    <h3>4. Infeasible Solution</h3>
+                    <p>Tidak ada solusi yang memenuhi semua kendala secara bersamaan:</p>
+                    <ul>
+                        <li>Menggunakan metode Big M atau Two-Phase</li>
+                        <li>Jika variabel artifisial masih di basis dengan nilai > 0, maka infeasible</li>
+                    </ul>
+                    
+                    <h3>Metode Big M</h3>
+                    <p>Digunakan untuk menangani kendala ≥ atau =:</p>
+                    <ol>
+                        <li>Tambahkan variabel artifisial dengan koefisien -M (sangat besar) pada fungsi objektif</li>
+                        <li>Selesaikan dengan simpleks normal</li>
+                        <li>Jika variabel artifisial keluar dari basis semua, solusi feasible ditemukan</li>
+                    </ol>
+                    
+                    <h3>Contoh Soal Lanjutan</h3>
+                    <p><strong>Maksimumkan:</strong> Z = 4X₁ + 5X₂ + 3X₃</p>
+                    <p><strong>Kendala:</strong></p>
+                    <ul>
+                        <li>2X₁ + 3X₂ + X₃ ≤ 60</li>
+                        <li>4X₁ + 2X₂ + 3X₃ ≤ 80</li>
+                        <li>X₁ + X₂ ≥ 10</li>
+                        <li>X₁, X₂, X₃ ≥ 0</li>
+                    </ul>
+                    <p>Karena ada kendala ≥, perlu menggunakan metode Big M atau Two-Phase.</p>
+                `
+            },
+            {
+                pertemuan: 7,
+                judul: "Analisis Dualitas dalam Program Linear",
+                ringkasan: "Konsep dualitas & interpretasi.",
+                isi: `
+                    <h3>Konsep Dualitas</h3>
+                    <p>Setiap masalah program linear (primal) memiliki pasangan masalah lain yang disebut dual. Keduanya saling berkaitan dan memberikan informasi yang saling melengkapi.</p>
+                    
+                    <h3>Hubungan Primal-Dual</h3>
+                    <p><strong>Primal (Maksimisasi):</strong></p>
+                    <ul>
+                        <li>Maksimumkan Z = c₁X₁ + c₂X₂</li>
+                        <li>Kendala: a₁₁X₁ + a₁₂X₂ ≤ b₁</li>
+                        <li>X₁, X₂ ≥ 0</li>
+                    </ul>
+                    
+                    <p><strong>Dual (Minimisasi):</strong></p>
+                    <ul>
+                        <li>Minimumkan W = b₁Y₁ + b₂Y₂</li>
+                        <li>Kendala: a₁₁Y₁ + a₂₁Y₂ ≥ c₁</li>
+                        <li>Y₁, Y₂ ≥ 0</li>
+                    </ul>
+                    
+                    <h3>Aturan Konversi Primal ke Dual</h3>
+                    <ol>
+                        <li>Baris primal menjadi kolom dual</li>
+                        <li>Kolom primal menjadi baris dual</li>
+                        <li>Maksimisasi ↔ Minimisasi</li>
+                        <li>Kendala ≤ ↔ variabel ≥ 0</li>
+                        <li>Kendala ≥ ↔ variabel ≤ 0</li>
+                        <li>Kendala = ↔ variabel bebas</li>
+                    </ol>
+                    
+                    <h3>Teorema Dualitas</h3>
+                    <p><strong>Weak Duality:</strong> Nilai objektif primal ≤ nilai objektif dual</p>
+                    <p><strong>Strong Duality:</strong> Jika primal punya solusi optimal, dual juga punya solusi optimal dengan nilai objektif sama</p>
+                    
+                    <h3>Interpretasi Ekonomi</h3>
+                    <ul>
+                        <li><strong>Variabel Primal:</strong> Kuantitas produksi</li>
+                        <li><strong>Variabel Dual:</strong> Harga bayangan (shadow price) sumber daya</li>
+                        <li><strong>Shadow Price:</strong> Perubahan nilai optimal jika sumber daya bertambah 1 unit</li>
+                    </ul>
+                    
+                    <h3>Manfaat Analisis Dualitas</h3>
+                    <ul>
+                        <li>Memberikan informasi nilai ekonomi sumber daya</li>
+                        <li>Membantu keputusan investasi tambahan sumber daya</li>
+                        <li>Kadang dual lebih mudah diselesaikan dari primal</li>
+                        <li>Dasar untuk analisis sensitivitas</li>
+                    </ul>
+                    
+                    <h3>Complementary Slackness</h3>
+                    <p>Jika kendala primal tidak binding (slack > 0), maka variabel dual terkait = 0.<br>
+                    Jika variabel dual > 0, maka kendala primal terkait binding (slack = 0).</p>
+                `
+            },
+            {
+                pertemuan: 8,
+                judul: "Analisis Sensitivitas & Interpretasi Optimalitas",
+                ringkasan: "Apa yang terjadi ketika parameter berubah.",
+                isi: `
+                    <h3>Pengertian Analisis Sensitivitas</h3>
+                    <p>Analisis sensitivitas mempelajari seberapa sensitif solusi optimal terhadap perubahan parameter model (koefisien fungsi objektif, nilai RHS kendala, koefisien kendala).</p>
+                    
+                    <h3>Mengapa Analisis Sensitivitas Penting?</h3>
+                    <ul>
+                        <li>Parameter model sering merupakan estimasi, bukan nilai pasti</li>
+                        <li>Kondisi bisnis bisa berubah (harga, kapasitas, permintaan)</li>
+                        <li>Perlu tahu seberapa "stabil" solusi optimal</li>
+                        <li>Membantu keputusan tanpa harus menyelesaikan ulang dari awal</li>
+                    </ul>
+                    
+                    <h3>1. Perubahan Koefisien Fungsi Objektif</h3>
+                    <p>Menentukan rentang nilai koefisien objektif yang membuat solusi optimal tetap sama (basis tidak berubah).</p>
+                    <p><strong>Allowable Increase/Decrease:</strong> Batas perubahan koefisien sebelum basis berubah</p>
+                    
+                    <h3>2. Perubahan Nilai RHS (Right Hand Side)</h3>
+                    <p>Menentukan rentang nilai RHS kendala yang membuat basis optimal tetap sama.</p>
+                    <p><strong>Shadow Price (Dual Price):</strong> Perubahan nilai objektif per unit perubahan RHS</p>
+                    <ul>
+                        <li>Jika shadow price > 0: sumber daya berharga, kendala binding</li>
+                        <li>Jika shadow price = 0: sumber daya tidak berharga (slack > 0)</li>
+                    </ul>
+                    
+                    <h3>Rentang Validitas Shadow Price</h3>
+                    <p>Shadow price hanya valid dalam rentang tertentu (feasibility range). Di luar rentang ini, perlu perhitungan ulang.</p>
+                    
+                    <h3>3. Penambahan Variabel Baru</h3>
+                    <p>Menentukan apakah variabel baru akan masuk ke basis:</p>
+                    <ol>
+                        <li>Hitung reduced cost variabel baru</li>
+                        <li>Jika reduced cost < 0 (untuk maksimisasi), variabel masuk basis</li>
+                        <li>Jika reduced cost ≥ 0, variabel tidak menguntungkan</li>
+                    </ol>
+                    
+                    <h3>4. Penambahan Kendala Baru</h3>
+                    <ol>
+                        <li>Cek apakah solusi optimal saat ini memenuhi kendala baru</li>
+                        <li>Jika ya, solusi masih optimal</li>
+                        <li>Jika tidak, tambahkan kendala dan lanjutkan iterasi simpleks (Dual Simplex)</li>
+                    </ol>
+                    
+                    <h3>Interpretasi Output Software</h3>
+                    <p>Software optimasi (Excel Solver, LINDO, CPLEX) memberikan laporan sensitivitas:</p>
+                    <ul>
+                        <li><strong>Reduced Cost:</strong> Perubahan nilai objektif jika variabel non-basis naik 1 unit</li>
+                        <li><strong>Shadow Price:</strong> Nilai marginal sumber daya</li>
+                        <li><strong>Allowable Increase/Decrease:</strong> Rentang perubahan parameter</li>
+                    </ul>
+                    
+                    <h3>Studi Kasus: Keputusan Investasi</h3>
+                    <p>Jika shadow price sumber daya A = Rp 50/unit dan biaya tambahan sumber daya = Rp 30/unit, maka menguntungkan untuk menambah sumber daya A (dalam batas rentang validitas).</p>
+                `
+            },
+            {
+                pertemuan: 9,
+                judul: "Masalah Transportasi – Formulasi",
+                ringkasan: "Model dasar & struktur masalah transportasi.",
+                isi: `
+                    <h3>Pengertian Masalah Transportasi</h3>
+                    <p>Masalah transportasi adalah kasus khusus program linear yang berkaitan dengan distribusi barang dari beberapa sumber (supply) ke beberapa tujuan (demand) dengan biaya transportasi minimum.</p>
+                    
+                    <h3>Karakteristik Masalah Transportasi</h3>
+                    <ul>
+                        <li>Ada m sumber (pabrik, gudang) dengan kapasitas supply tertentu</li>
+                        <li>Ada n tujuan (pelanggan, toko) dengan permintaan demand tertentu</li>
+                        <li>Biaya pengiriman dari setiap sumber ke setiap tujuan diketahui</li>
+                        <li>Tujuan: meminimumkan total biaya transportasi</li>
+                    </ul>
+                    
+                    <h3>Model Matematika</h3>
+                    <p><strong>Variabel Keputusan:</strong> Xᵢⱼ = jumlah unit dikirim dari sumber i ke tujuan j</p>
+                    
+                    <p><strong>Fungsi Objektif:</strong><br>
+                    Minimumkan Z = Σ Σ CᵢⱼXᵢⱼ<br>
+                    (Cᵢⱼ = biaya per unit dari i ke j)</p>
+                    
+                    <p><strong>Kendala Supply:</strong><br>
+                    Σ Xᵢⱼ = Sᵢ (untuk setiap sumber i)<br>
+                    Total pengiriman dari sumber i = kapasitas supply-nya</p>
+                    
+                    <p><strong>Kendala Demand:</strong><br>
+                    Σ Xᵢⱼ = Dⱼ (untuk setiap tujuan j)<br>
+                    Total yang diterima tujuan j = permintaan demand-nya</p>
+                    
+                    <p><strong>Non-negativity:</strong> Xᵢⱼ ≥ 0</p>
+                    
+                    <h3>Syarat Keseimbangan (Balanced)</h3>
+                    <p>Total Supply = Total Demand<br>
+                    Σ Sᵢ = Σ Dⱼ</p>
+                    
+                    <p>Jika tidak seimbang (unbalanced):</p>
+                    <ul>
+                        <li><strong>Supply > Demand:</strong> Tambahkan tujuan dummy dengan demand = selisih, biaya = 0</li>
+                        <li><strong>Demand > Supply:</strong> Tambahkan sumber dummy dengan supply = selisih, biaya = 0 atau penalty cost</li>
+                    </ul>
+                    
+                    <h3>Tabel Transportasi</h3>
+                    <p>Masalah transportasi biasanya disajikan dalam bentuk tabel:</p>
+                    <table style="border-collapse: collapse; width: 100%; margin: 15px 0;">
+                        <tr>
+                            <th style="border: 1px solid #ddd; padding: 8px;">Dari/Ke</th>
+                            <th style="border: 1px solid #ddd; padding: 8px;">Tujuan 1</th>
+                            <th style="border: 1px solid #ddd; padding: 8px;">Tujuan 2</th>
+                            <th style="border: 1px solid #ddd; padding: 8px;">Supply</th>
+                        </tr>
+                        <tr>
+                            <td style="border: 1px solid #ddd; padding: 8px;">Sumber 1</td>
+                            <td style="border: 1px solid #ddd; padding: 8px;">C₁₁</td>
+                            <td style="border: 1px solid #ddd; padding: 8px;">C₁₂</td>
+                            <td style="border: 1px solid #ddd; padding: 8px;">S₁</td>
+                        </tr>
+                        <tr>
+                            <td style="border: 1px solid #ddd; padding: 8px;">Sumber 2</td>
+                            <td style="border: 1px solid #ddd; padding: 8px;">C₂₁</td>
+                            <td style="border: 1px solid #ddd; padding: 8px;">C₂₂</td>
+                            <td style="border: 1px solid #ddd; padding: 8px;">S₂</td>
+                        </tr>
+                        <tr>
+                            <td style="border: 1px solid #ddd; padding: 8px;">Demand</td>
+                            <td style="border: 1px solid #ddd; padding: 8px;">D₁</td>
+                            <td style="border: 1px solid #ddd; padding: 8px;">D₂</td>
+                            <td style="border: 1px solid #ddd; padding: 8px;">Total</td>
+                        </tr>
+                    </table>
+                    
+                    <h3>Contoh Kasus</h3>
+                    <p>Perusahaan memiliki 3 pabrik (supply: 50, 70, 30) dan 4 toko (demand: 40, 35, 45, 30). Tentukan rencana distribusi dengan biaya minimum.</p>
+                `
+            },
+            {
+                pertemuan: 10,
+                judul: "Transportasi – Metode Penyelesaian (North-West Corner, Least Cost)",
+                ringkasan: "Teknik inisiasi solusi.",
+                isi: `
+                    <h3>Metode Solusi Awal (Initial Feasible Solution)</h3>
+                    <p>Sebelum mencari solusi optimal, kita perlu menemukan solusi awal yang feasible (memenuhi semua kendala). Ada beberapa metode untuk mendapatkan solusi awal.</p>
+                    
+                    <h3>1. Metode North-West Corner (Sudut Barat-Laut)</h3>
+                    <p>Metode paling sederhana yang mengalokasikan mulai dari sel kiri atas tabel.</p>
+                    
+                    <p><strong>Langkah-langkah:</strong></p>
+                    <ol>
+                        <li>Mulai dari sel kiri atas (sudut barat-laut)</li>
+                        <li>Alokasikan sebanyak mungkin: min(supply baris, demand kolom)</li>
+                        <li>Jika supply habis, pindah ke baris berikutnya</li>
+                        <li>Jika demand terpenuhi, pindah ke kolom berikutnya</li>
+                        <li>Ulangi sampai semua supply dan demand terpenuhi</li>
+                    </ol>
+                    
+                    <p><strong>Kelebihan:</strong> Sangat mudah dan cepat</p>
+                    <p><strong>Kekurangan:</strong> Tidak mempertimbangkan biaya, solusi awal bisa jauh dari optimal</p>
+                    
+                    <h3>2. Metode Least Cost (Biaya Terkecil)</h3>
+                    <p>Metode yang mempertimbangkan biaya, mengalokasikan ke sel dengan biaya terkecil terlebih dahulu.</p>
+                    
+                    <p><strong>Langkah-langkah:</strong></p>
+                    <ol>
+                        <li>Pilih sel dengan biaya (Cᵢⱼ) terkecil di seluruh tabel</li>
+                        <li>Alokasikan sebanyak mungkin ke sel tersebut: min(supply, demand)</li>
+                        <li>Hapus baris atau kolom yang sudah terpenuhi</li>
+                        <li>Dari sel yang tersisa, pilih lagi yang biayanya terkecil</li>
+                        <li>Ulangi sampai semua terpenuhi</li>
+                    </ol>
+                    
+                    <p><strong>Kelebihan:</strong> Solusi awal biasanya lebih mendekati optimal</p>
+                    <p><strong>Kekurangan:</strong> Sedikit lebih rumit dari North-West Corner</p>
+                    
+                    <h3>3. Metode VAM (Vogel's Approximation Method)</h3>
+                    <p>Metode paling canggih untuk solusi awal, menggunakan konsep "opportunity cost".</p>
+                    
+                    <p><strong>Langkah-langkah:</strong></p>
+                    <ol>
+                        <li>Hitung penalty cost untuk setiap baris dan kolom (selisih 2 biaya terkecil)</li>
+                        <li>Pilih baris/kolom dengan penalty terbesar</li>
+                        <li>Pada baris/kolom tersebut, alokasikan ke sel dengan biaya terkecil</li>
+                        <li>Hapus baris/kolom yang terpenuhi</li>
+                        <li>Ulangi sampai selesai</li>
+                    </ol>
+                    
+                    <p><strong>Kelebihan:</strong> Menghasilkan solusi awal paling mendekati optimal</p>
+                    <p><strong>Kekurangan:</strong> Paling rumit dan memakan waktu</p>
+                    
+                    <h3>Contoh Sederhana - Metode Least Cost</h3>
+                    <table style="border-collapse: collapse; width: 100%; margin: 15px 0; font-size: 0.9em;">
+                        <tr>
+                            <th style="border: 1px solid #ddd; padding: 8px;">Dari/Ke</th>
+                            <th style="border: 1px solid #ddd; padding: 8px;">D1</th>
+                            <th style="border: 1px solid #ddd; padding: 8px;">D2</th>
+                            <th style="border: 1px solid #ddd; padding: 8px;">D3</th>
+                            <th style="border: 1px solid #ddd; padding: 8px;">Supply</th>
+                        </tr>
+                        <tr>
+                            <td style="border: 1px solid #ddd; padding: 8px;">S1</td>
+                            <td style="border: 1px solid #ddd; padding: 8px;">2</td>
+                            <td style="border: 1px solid #ddd; padding: 8px;">3</td>
+                            <td style="border: 1px solid #ddd; padding: 8px;">4</td>
+                            <td style="border: 1px solid #ddd; padding: 8px;">50</td>
+                        </tr>
+                        <tr>
+                            <td style="border: 1px solid #ddd; padding: 8px;">S2</td>
+                            <td style="border: 1px solid #ddd; padding: 8px;">5</td>
+                            <td style="border: 1px solid #ddd; padding: 8px;">1</td>
+                            <td style="border: 1px solid #ddd; padding: 8px;">6</td>
+                            <td style="border: 1px solid #ddd; padding: 8px;">80</td>
+                        </tr>
+                        <tr>
+                            <td style="border: 1px solid #ddd; padding: 8px;">Demand</td>
+                            <td style="border: 1px solid #ddd; padding: 8px;">40</td>
+                            <td style="border: 1px solid #ddd; padding: 8px;">60</td>
+                            <td style="border: 1px solid #ddd; padding: 8px;">30</td>
+                            <td style="border: 1px solid #ddd; padding: 8px;">130</td>
+                        </tr>
+                    </table>
+                    <p>Biaya terkecil = 1 (S2-D2), alokasikan 60 unit, dan seterusnya...</p>
+                    
+                    <h3>Jumlah Alokasi yang Diperlukan</h3>
+                    <p>Untuk masalah dengan m sumber dan n tujuan, diperlukan tepat (m + n - 1) alokasi untuk solusi basis. Jika kurang, terjadi degenerasi.</p>
+                `
+            },
+            {
+                pertemuan: 11,
+                judul: "Transportasi – Penyelesaian Optimal",
+                ringkasan: "MODI / Stepping Stone optimasi.",
+                isi: `
+                    <h3>Mencari Solusi Optimal</h3>
+                    <p>Setelah mendapatkan solusi awal feasible, kita perlu memeriksa apakah solusi tersebut sudah optimal. Jika belum, kita perbaiki menuju solusi optimal.</p>
+                    
+                    <h3>1. Metode Stepping Stone (Batu Loncatan)</h3>
+                    <p>Metode untuk memperbaiki solusi awal menuju optimal dengan mengevaluasi sel kosong (sel yang belum terisi).</p>
+                    
+                    <p><strong>Langkah-langkah:</strong></p>
+                    <ol>
+                        <li>Pilih satu sel kosong (non-basis) untuk dievaluasi</li>
+                        <li>Buat closed loop (jalur tertutup) dimulai dari sel kosong tersebut, hanya melalui sel terisi, dengan gerakan horizontal dan vertikal bergantian</li>
+                        <li>Beri tanda (+) pada sel kosong, kemudian bergantian (-), (+), (-), dst. sepanjang loop</li>
+                        <li>Hitung improvement index = jumlah (biaya × tanda)</li>
+                        <li>Jika ada improvement index negatif, sel tersebut potensial memperbaiki solusi</li>
+                        <li>Pilih sel dengan improvement index paling negatif</li>
+                        <li>Alokasikan unit sebanyak nilai terkecil dari sel bertanda (-) pada loop</li>
+                        <li>Sesuaikan alokasi sepanjang loop (+ tambah, - kurang)</li>
+                        <li>Ulangi sampai semua improvement index ≥ 0</li>
+                    </ol>
+                    
+                    <p><strong>Kriteria Optimal:</strong> Semua sel kosong memiliki improvement index ≥ 0</p>
+                    
+                    <h3>2. Metode MODI (Modified Distribution)</h3>
+                    <p>Metode yang lebih efisien dari Stepping Stone untuk menghitung improvement index menggunakan variabel dual (uᵢ dan vⱼ).</p>
+                    
+                    <p><strong>Langkah-langkah:</strong></p>
+                    <ol>
+                        <li><strong>Inisialisasi:</strong> Tetapkan u₁ = 0</li>
+                        <li><strong>Hitung uᵢ dan vⱼ:</strong> Untuk setiap sel terisi (basis), gunakan persamaan uᵢ + vⱼ = Cᵢⱼ</li>
+                        <li><strong>Hitung opportunity cost:</strong> Untuk setiap sel kosong, hitung Δᵢⱼ = Cᵢⱼ - (uᵢ + vⱼ)</li>
+                        <li><strong>Uji optimalitas:</strong> Jika semua Δᵢⱼ ≥ 0, solusi optimal tercapai</li>
+                        <li><strong>Perbaikan:</strong> Jika ada Δᵢⱼ < 0, pilih yang paling negatif dan buat loop seperti Stepping Stone</li>
+                        <li>Ulangi langkah 1-5 sampai optimal</li>
+                    </ol>
+                    
+                    <h3>Keuntungan Metode MODI</h3>
+                    <ul>
+                        <li>Tidak perlu membuat loop untuk setiap sel kosong saat evaluasi</li>
+                        <li>Lebih cepat untuk masalah besar</li>
+                        <li>Loop hanya dibuat sekali untuk sel yang akan masuk basis</li>
+                        <li>Lebih sistematis dan terstruktur</li>
+                    </ul>
+                    
+                    <h3>Penanganan Degenerasi</h3>
+                    <p>Degenerasi terjadi jika jumlah sel terisi < (m + n - 1). Solusi:</p>
+                    <ul>
+                        <li>Tambahkan alokasi ε (epsilon, nilai sangat kecil mendekati 0) pada sel yang tepat</li>
+                        <li>Pilih sel dengan biaya rendah dan tidak membuat loop saat penambahan</li>
+                    </ul>
+                    
+                    <h3>Contoh Perhitungan MODI</h3>
+                    <p>Misalkan u₁ = 0, dan sel (1,1) terisi dengan C₁₁ = 2:</p>
+                    <p>u₁ + v₁ = C₁₁ → 0 + v₁ = 2 → v₁ = 2</p>
+                    <p>Lanjutkan untuk sel terisi lainnya...</p>
+                    <p>Untuk sel kosong (2,3) dengan C₂₃ = 6:</p>
+                    <p>Δ₂₃ = C₂₃ - (u₂ + v₃) = 6 - (u₂ + v₃)</p>
+                    <p>Jika Δ₂₃ < 0, pertimbangkan untuk memasukkan ke basis.</p>
+                    
+                    <h3>Interpretasi Solusi Optimal</h3>
+                    <p>Solusi optimal memberikan:</p>
+                    <ul>
+                        <li>Rencana distribusi terbaik (Xᵢⱼ untuk setiap rute)</li>
+                        <li>Total biaya transportasi minimum</li>
+                        <li>Shadow price (uᵢ dan vⱼ) yang mengindikasikan nilai marginal supply dan demand</li>
+                    </ul>
+                `
+            },
+            {
+                pertemuan: 12,
+                judul: "Masalah Penugasan (Assignment)",
+                ringkasan: "Model penugasan & teknik optimasi.",
+                isi: `
+                    <h3>Pengertian Masalah Penugasan</h3>
+                    <p>Masalah penugasan (assignment problem) adalah kasus khusus masalah transportasi di mana setiap sumber (pekerja, mesin) ditugaskan ke tepat satu tujuan (pekerjaan, tugas) dengan tujuan meminimumkan total biaya atau memaksimumkan total efektivitas.</p>
+                    
+                    <h3>Karakteristik Masalah Penugasan</h3>
+                    <ul>
+                        <li>Jumlah sumber = jumlah tujuan (matriks persegi n×n)</li>
+                        <li>Setiap sumber ditugaskan ke tepat satu tujuan</li>
+                        <li>Setiap tujuan menerima tepat satu sumber</li>
+                        <li>Tujuan: minimumkan total biaya atau maksimumkan total efektivitas</li>
+                        <li>Kasus khusus transportasi dengan supply = demand = 1 untuk semua</li>
+                    </ul>
+                    
+                    <h3>Model Matematika</h3>
+                    <p><strong>Variabel:</strong> Xᵢⱼ = 1 jika sumber i ditugaskan ke tujuan j, 0 jika tidak</p>
+                    
+                    <p><strong>Fungsi Objektif:</strong><br>
+                    Minimumkan Z = Σ Σ CᵢⱼXᵢⱼ</p>
+                    
+                    <p><strong>Kendala:</strong></p>
+                    <ul>
+                        <li>Σ Xᵢⱼ = 1 (setiap sumber ditugaskan ke tepat 1 tujuan)</li>
+                        <li>Σ Xᵢⱼ = 1 (setiap tujuan menerima tepat 1 sumber)</li>
+                        <li>Xᵢⱼ ∈ {0, 1}</li>
+                    </ul>
+                    
+                    <h3>Metode Hungarian (Penugasan Optimal)</h3>
+                    <p>Algoritma efisien untuk menyelesaikan masalah penugasan, dikembangkan oleh Kuhn (1955) berdasarkan karya matematikawan Hungaria.</p>
+                    
+                    <p><strong>Langkah-langkah Metode Hungarian:</strong></p>
+                    
+                    <p><strong>1. Reduksi Baris</strong></p>
+                    <ul>
+                        <li>Kurangi setiap elemen baris dengan nilai minimum baris tersebut</li>
+                        <li>Setiap baris akan memiliki minimal satu nilai 0</li>
+                    </ul>
+                    
+                    <p><strong>2. Reduksi Kolom</strong></p>
+                    <ul>
+                        <li>Dari matriks hasil reduksi baris, kurangi setiap kolom dengan nilai minimum kolom tersebut</li>
+                        <li>Setiap kolom akan memiliki minimal satu nilai 0</li>
+                    </ul>
+                    
+                    <p><strong>3. Uji Optimalitas (Covering Zeros)</strong></p>
+                    <ul>
+                        <li>Tarik garis horizontal dan/atau vertikal untuk menutup semua nilai 0</li>
+                        <li>Gunakan jumlah garis minimum yang diperlukan</li>
+                        <li>Jika jumlah garis = n (ukuran matriks), solusi optimal ditemukan → lanjut ke langkah 5</li>
+                        <li>Jika jumlah garis < n, lanjut ke langkah 4</li>
+                    </ul>
+                    
+                    <p><strong>4. Revisi Matriks</strong></p>
+                    <ul>
+                        <li>Cari nilai terkecil yang tidak tertutup garis</li>
+                        <li>Kurangi semua elemen tidak tertutup dengan nilai tersebut</li>
+                        <li>Tambahkan nilai tersebut ke elemen yang tertutup dua kali (persimpangan garis)</li>
+                        <li>Elemen yang tertutup satu kali tetap</li>
+                        <li>Kembali ke langkah 3</li>
+                    </ul>
+                    
+                    <p><strong>5. Penugasan Optimal</strong></p>
+                    <ul>
+                        <li>Pilih nilai 0 yang unik pada setiap baris dan kolom</li>
+                        <li>Mulai dari baris/kolom yang hanya punya satu nilai 0</li>
+                        <li>Tandai penugasan tersebut dan hapus baris-kolom terkait</li>
+                        <li>Ulangi sampai semua penugasan selesai</li>
+                    </ul>
+                    
+                    <h3>Masalah Tidak Seimbang</h3>
+                    <p>Jika jumlah sumber ≠ jumlah tujuan:</p>
+                    <ul>
+                        <li>Tambahkan baris/kolom dummy untuk membuat matriks persegi</li>
+                        <li>Biaya sel dummy = 0 (atau nilai penalty yang sesuai)</li>
+                    </ul>
+                    
+                    <h3>Masalah Maksimisasi</h3>
+                    <p>Jika tujuan adalah maksimisasi (misalnya profit atau efektivitas):</p>
+                    <ul>
+                        <li>Konversi ke masalah minimisasi</li>
+                        <li>Caranya: kurangi semua elemen dari nilai maksimum matriks</li>
+                        <li>C'ᵢⱼ = max(Cᵢⱼ) - Cᵢⱼ</li>
+                    </ul>
+                    
+                    <h3>Restricted Assignment</h3>
+                    <p>Jika ada penugasan yang tidak diperbolehkan (restricted):</p>
+                    <ul>
+                        <li>Beri biaya M (sangat besar) pada sel yang restricted</li>
+                        <li>Algoritma akan menghindari penugasan tersebut</li>
+                    </ul>
+                    
+                    <h3>Contoh Aplikasi</h3>
+                    <ul>
+                        <li>Penugasan karyawan ke proyek</li>
+                        <li>Penugasan mesin ke pekerjaan</li>
+                        <li>Penugasan driver ke rute pengiriman</li>
+                        <li>Penjadwalan shift kerja</li>
+                    </ul>
+                `
+            },
+            {
+                pertemuan: 13,
+                judul: "Teori Keputusan & Teori Permainan",
+                ringkasan: "Teori keputusan di kondisi ketidakpastian dan permainan strategi sederhana.",
+                isi: `
+                    <h3>Teori Keputusan (Decision Theory)</h3>
+                    <p>Teori keputusan adalah pendekatan sistematis untuk menganalisis situasi pengambilan keputusan, terutama dalam kondisi ketidakpastian atau risiko.</p>
+                    
+                    <h3>Komponen Teori Keputusan</h3>
+                    <ul>
+                        <li><strong>Alternatif Keputusan:</strong> Pilihan tindakan yang tersedia</li>
+                        <li><strong>State of Nature:</strong> Kondisi lingkungan yang tidak dapat dikontrol</li>
+                        <li><strong>Payoff:</strong> Hasil (keuntungan/kerugian) dari kombinasi keputusan dan state</li>
+                        <li><strong>Payoff Table:</strong> Matriks yang menampilkan payoff untuk setiap kombinasi</li>
+                    </ul>
+                    
+                    <h3>Kondisi Pengambilan Keputusan</h3>
+                    
+                    <p><strong>1. Keputusan dalam Kepastian (Certainty)</strong></p>
+                    <ul>
+                        <li>State of nature diketahui pasti</li>
+                        <li>Pilih alternatif dengan payoff terbaik</li>
+                    </ul>
+                    
+                    <p><strong>2. Keputusan dalam Risiko (Risk)</strong></p>
+                    <ul>
+                        <li>Probabilitas setiap state diketahui</li>
+                        <li>Gunakan Expected Monetary Value (EMV)</li>
+                        <li>EMV = Σ (Probability × Payoff)</li>
+                        <li>Pilih alternatif dengan EMV terbaik</li>
+                    </ul>
+                    
+                    <p><strong>3. Keputusan dalam Ketidakpastian (Uncertainty)</strong></p>
+                    <ul>
+                        <li>Probabilitas state tidak diketahui</li>
+                        <li>Gunakan kriteria non-probabilistik</li>
+                    </ul>
+                    
+                    <h3>Kriteria Keputusan dalam Ketidakpastian</h3>
+                    
+                    <p><strong>1. Maximin (Pessimistic)</strong></p>
+                    <ul>
+                        <li>Untuk setiap alternatif, pilih payoff minimum</li>
+                        <li>Pilih alternatif dengan nilai minimum tertinggi</li>
+                        <li>Konservatif: fokus pada worst case</li>
+                    </ul>
+                    
+                    <p><strong>2. Maximax (Optimistic)</strong></p>
+                    <ul>
+                        <li>Untuk setiap alternatif, pilih payoff maksimum</li>
+                        <li>Pilih alternatif dengan nilai maksimum tertinggi</li>
+                        <li>Agresif: fokus pada best case</li>
+                    </ul>
+                    
+                    <p><strong>3. Minimax Regret (Savage)</strong></p>
+                    <ul>
+                        <li>Buat regret table (opportunity loss)</li>
+                        <li>Regret = Payoff terbaik untuk state tersebut - Payoff aktual</li>
+                        <li>Untuk setiap alternatif, pilih regret maksimum</li>
+                        <li>Pilih alternatif dengan regret maksimum terendah</li>
+                    </ul>
+                    
+                    <p><strong>4. Laplace (Equal Probability)</strong></p>
+                    <ul>
+                        <li>Asumsikan semua state sama probabilitasnya</li>
+                        <li>Hitung rata-rata payoff setiap alternatif</li>
+                        <li>Pilih alternatif dengan rata-rata terbesar</li>
+                    </ul>
+                    
+                    <p><strong>5. Hurwicz (Coefficient of Optimism)</strong></p>
+                    <ul>
+                        <li>Gunakan koefisien α (0 ≤ α ≤ 1)</li>
+                        <li>α = tingkat optimisme (α=1 sangat optimis, α=0 sangat pesimis)</li>
+                        <li>Nilai = α(payoff max) + (1-α)(payoff min)</li>
+                        <li>Pilih alternatif dengan nilai tertinggi</li>
+                    </ul>
+                    
+                    <h3>Teori Permainan (Game Theory)</h3>
+                    <p>Teori permainan mempelajari situasi kompetitif di mana hasil keputusan satu pihak bergantung pada keputusan pihak lain.</p>
+                    
+                    <h3>Jenis-jenis Permainan</h3>
+                    
+                    <p><strong>1. Zero-Sum Game</strong></p>
+                    <ul>
+                        <li>Keuntungan satu pemain = kerugian pemain lain</li>
+                        <li>Total payoff = 0</li>
+                    </ul>
+                    
+                    <p><strong>2. Two-Person Zero-Sum Game</strong></p>
+                    <ul>
+                        <li>Permainan paling sederhana: 2 pemain, zero-sum</li>
+                        <li>Representasi: payoff matrix dari perspektif pemain A</li>
+                    </ul>
+                    
+                    <h3>Strategi dalam Permainan</h3>
+                    
+                    <p><strong>Pure Strategy (Strategi Murni)</strong></p>
+                    <ul>
+                        <li>Pemain selalu memilih strategi yang sama</li>
+                        <li>Ada titik keseimbangan (saddle point)</li>
+                        <li>Kriteria: maximin (pemain A) = minimax (pemain B)</li>
+                        <li>Solusi: value of game pada saddle point</li>
+                    </ul>
+                    
+                    <p><strong>Mixed Strategy (Strategi Campuran)</strong></p>
+                    <ul>
+                        <li>Pemain memilih strategi secara acak dengan probabilitas tertentu</li>
+                        <li>Tidak ada saddle point</li>
+                        <li>Gunakan metode aljabar atau grafik (untuk 2×2 atau 2×n)</li>
+                        <li>Untuk masalah besar, gunakan program linear</li>
+                    </ul>
+                    
+                    <h3>Dominasi Strategi</h3>
+                    <p>Strategi yang selalu memberikan payoff lebih buruk dapat dihapus:</p>
+                    <ul>
+                        <li><strong>Row dominance:</strong> Baris i mendominasi baris j jika semua elemen baris i ≥ baris j</li>
+                        <li><strong>Column dominance:</strong> Kolom i mendominasi kolom j jika semua elemen kolom i ≤ kolom j</li>
+                        <li>Hapus strategi yang didominasi untuk menyederhanakan masalah</li>
+                    </ul>
+                    
+                    <h3>Aplikasi Teori Permainan</h3>
+                    <ul>
+                        <li>Strategi bisnis kompetitif (penetapan harga, iklan)</li>
+                        <li>Strategi perang dan militer</li>
+                        <li>Negosiasi dan diplomasi</li>
+                        <li>Lelang dan tender</li>
+                        <li>Desain mekanisme pasar</li>
+                    </ul>
+                `
+            },
+            {
+                pertemuan: 14,
+                judul: "Review & Studi Kasus Aplikasi Riset Operasional",
+                ringkasan: "Diskusi kasus nyata dan latihan soal menyeluruh.",
+                isi: `
+                    <h3>Review Materi Riset Operasional</h3>
+                    <p>Pada pertemuan terakhir ini, kita akan mengulas kembali konsep-konsep utama yang telah dipelajari dan melihat bagaimana penerapannya dalam kasus nyata.</p>
+                    
+                    <h3>Rangkuman Topik Utama</h3>
+                    
+                    <p><strong>1. Program Linear</strong></p>
+                    <ul>
+                        <li>Formulasi masalah (variabel, objektif, kendala)</li>
+                        <li>Metode grafik (untuk 2 variabel)</li>
+                        <li>Metode simpleks (untuk n variabel)</li>
+                        <li>Analisis dualitas dan sensitivitas</li>
+                    </ul>
+                    
+                    <p><strong>2. Masalah Transportasi</strong></p>
+                    <ul>
+                        <li>Solusi awal: North-West Corner, Least Cost, VAM</li>
+                        <li>Optimasi: Stepping Stone, MODI</li>
+                        <li>Penanganan kasus tidak seimbang dan degenerasi</li>
+                    </ul>
+                    
+                    <p><strong>3. Masalah Penugasan</strong></p>
+                    <ul>
+                        <li>Metode Hungarian</li>
+                        <li>Masalah maksimisasi dan restricted assignment</li>
+                    </ul>
+                    
+                    <p><strong>4. Teori Keputusan & Permainan</strong></p>
+                    <ul>
+                        <li>Keputusan dalam kepastian, risiko, dan ketidakpastian</li>
+                        <li>Kriteria keputusan: maximin, maximax, regret, dll</li>
+                        <li>Pure dan mixed strategy dalam game theory</li>
+                    </ul>
+                    
+                    <h3>Studi Kasus 1: Perencanaan Produksi</h3>
+                    <p><strong>PT Furniture Indonesia</strong> memproduksi meja dan kursi. Data:</p>
+                    <ul>
+                        <li>Meja: profit Rp 50.000, butuh 4 jam tenaga kerja, 2 m² kayu</li>
+                        <li>Kursi: profit Rp 30.000, butuh 2 jam tenaga kerja, 1 m² kayu</li>
+                        <li>Tersedia: 80 jam tenaga kerja, 50 m² kayu per hari</li>
+                    </ul>
+                    <p><strong>Pertanyaan:</strong> Berapa unit meja dan kursi yang harus diproduksi untuk maksimumkan profit?</p>
+                    <p><strong>Pendekatan:</strong> Formulasikan sebagai program linear, selesaikan dengan metode grafik atau simpleks.</p>
+                    
+                    <h3>Studi Kasus 2: Distribusi Logistik</h3>
+                    <p><strong>Perusahaan Distribusi ABC</strong> memiliki 3 gudang (supply: 100, 150, 120 unit) dan 4 toko (demand: 80, 90, 110, 90 unit). Biaya transport bervariasi per rute.</p>
+                    <p><strong>Pertanyaan:</strong> Tentukan rencana distribusi dengan biaya minimum.</p>
+                    <p><strong>Pendekatan:</strong> Model sebagai masalah transportasi, gunakan VAM untuk solusi awal, lalu MODI untuk optimasi.</p>
+                    
+                    <h3>Studi Kasus 3: Penjadwalan Karyawan</h3>
+                    <p><strong>Klinik Kesehatan</strong> perlu menugaskan 5 dokter ke 5 shift berbeda. Setiap dokter punya preferensi biaya/kesulitan untuk setiap shift.</p>
+                    <p><strong>Pertanyaan:</strong> Bagaimana penugasan optimal untuk minimumkan total "biaya ketidaknyamanan"?</p>
+                    <p><strong>Pendekatan:</strong> Gunakan metode Hungarian untuk masalah assignment.</p>
+                    
+                    <h3>Studi Kasus 4: Keputusan Investasi</h3>
+                    <p><strong>Investor</strong> mempertimbangkan 3 opsi investasi. Return bergantung pada kondisi ekonomi (baik, sedang, buruk) dengan probabilitas tidak pasti.</p>
+                    <p><strong>Pertanyaan:</strong> Investasi mana yang sebaiknya dipilih?</p>
+                    <p><strong>Pendekatan:</strong> Gunakan kriteria keputusan dalam ketidakpastian (maximin, maximax, regret, Hurwicz).</p>
+                    
+                    <h3>Tips Mengerjakan Soal Riset Operasional</h3>
+                    <ol>
+                        <li><strong>Pahami masalah:</strong> Baca soal dengan teliti, identifikasi apa yang diketahui dan ditanyakan</li>
+                        <li><strong>Tentukan metode:</strong> Pilih teknik yang tepat berdasarkan jenis masalah</li>
+                        <li><strong>Formulasi model:</strong> Definisikan variabel, objektif, dan kendala dengan jelas</li>
+                        <li><strong>Selesaikan sistematis:</strong> Ikuti langkah-langkah metode dengan rapi</li>
+                        <li><strong>Interpretasi hasil:</strong> Jelaskan makna solusi dalam konteks masalah</li>
+                        <li><strong>Verifikasi:</strong> Cek apakah solusi memenuhi semua kendala</li>
+                    </ol>
+                    
+                    <h3>Latihan Mandiri</h3>
+                    <p>Untuk persiapan UAS, kerjakan latihan soal dari setiap topik:</p>
+                    <ul>
+                        <li>Formulasi dan penyelesaian program linear</li>
+                        <li>Masalah transportasi lengkap (solusi awal + optimal)</li>
+                        <li>Masalah penugasan dengan berbagai variasi</li>
+                        <li>Analisis keputusan dengan berbagai kriteria</li>
+                        <li>Studi kasus terintegrasi</li>
+                    </ul>
+                    
+                    <h3>Aplikasi Riset Operasional di Industri</h3>
+                    <ul>
+                        <li><strong>Manufacturing:</strong> Perencanaan produksi, inventory control</li>
+                        <li><strong>Logistik:</strong> Rute distribusi, penjadwalan armada</li>
+                        <li><strong>Finance:</strong> Portfolio optimization, manajemen risiko</li>
+                        <li><strong>Healthcare:</strong> Penjadwalan staf, alokasi sumber daya</li>
+                        <li><strong>Retail:</strong> Inventory management, lokasi toko</li>
+                        <li><strong>Telekomunikasi:</strong> Network design, capacity planning</li>
+                    </ul>
+                    
+                    <h3>Kesimpulan</h3>
+                    <p>Riset Operasional adalah alat yang powerful untuk pengambilan keputusan berbasis data dan analisis kuantitatif. Pemahaman konsep dan kemampuan aplikasi praktis akan sangat berguna dalam karir profesional di berbagai bidang.</p>
+                    
+                    <p style="text-align: center; margin-top: 30px; font-weight: bold; color: #667eea;">Selamat belajar dan sukses selalu! 🎓</p>
+                `
+        }
+    ];
+
+    function renderPertemuanList() {
+        const listElement = document.getElementById('pertemuanList');
+        materiData.forEach(materi => {
+            const card = document.createElement('div');
+            card.className = 'pertemuan-card';
+            card.onclick = () => openModal(materi);
+            card.innerHTML = `
+                <h2>Pertemuan ${materi.pertemuan}</h2>
+                <p><strong>${materi.judul}</strong></p>
+                <p style="margin-top: 8px;">${materi.ringkasan}</p>
+            `;
+            listElement.appendChild(card);
+        });
+    }
+
+    function openModal(materi) {
+        const modal = document.getElementById('modal');
+        const modalBody = document.getElementById('modalBody');
+        modalBody.innerHTML = `
+            <h2 style="color: #667eea; margin-top: 0;">Pertemuan ${materi.pertemuan}</h2>
+            <h1 style="font-size: 1.5em; color: #333; border-bottom: 2px solid #eee; padding-bottom: 10px;">${materi.judul}</h1>
+            <div class="content-section">${materi.isi}</div>
+        `;
+        modal.style.display = 'block';
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+        document.getElementById('modal').style.display = 'none';
+        document.body.style.overflow = 'auto';
+    }
+
+    window.onclick = function(event) {
+        if (event.target === document.getElementById('modal')) closeModal();
+    }
+
+    document.addEventListener('DOMContentLoaded', renderPertemuanList);
+</script>
+
+</body>
+</html>
